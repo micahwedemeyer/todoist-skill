@@ -1,0 +1,24 @@
+{
+  "todoist": {
+    "command": "npx",
+    "args": ["-y", "@doist/todoist-ai"],
+    "env": {
+      "TODOIST_API_KEY": "${TODOIST_API_KEY}"
+    },
+    "includeTools": [
+      "find-tasks",
+      "find-tasks-by-date",
+      "find-completed-tasks",
+      "find-projects",
+      "find-sections",
+      "find-labels",
+      "find-comments",
+      "add-tasks",
+      "add-comments",
+      "update-tasks",
+      "complete-tasks",
+      "get-overview",
+      "user-info"
+    ]
+  }
+}
