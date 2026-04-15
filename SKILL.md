@@ -48,7 +48,22 @@ Use `add-tasks` with `parentId` to break down complex tasks into subtasks when i
 
 ## Tool Call Hygiene
 
-When calling Todoist MCP tools, strictly follow the declared parameter types from the tool schema. Pass numbers as numbers (`limit: 10`), not strings (`limit: "10"`). Do not omit or re-type parameters.
+**CRITICAL: numeric parameters (limit, order, daysCount) MUST be JSON numbers, NOT strings.**
+
+```
+✅ CORRECT:   {"limit": 10, "daysCount": 7, "order": 3}
+❌ WRONG:     {"limit": "10", "daysCount": "7", "order": "3"}
+```
+
+Example correct call for `find-tasks-by-date`:
+```json
+{"startDate": "today", "overdueOption": "include-overdue", "limit": 10}
+```
+
+Example correct call for `find-tasks`:
+```json
+{"projectId": "abc123", "limit": 10}
+```
 
 ## Guidelines
 
