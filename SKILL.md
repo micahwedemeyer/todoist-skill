@@ -46,6 +46,10 @@ Use `update-tasks` to:
 
 Use `add-tasks` with `parentId` to break down complex tasks into subtasks when it would help the user make progress.
 
+## Tool Call Hygiene
+
+When calling Todoist MCP tools, strictly follow the declared parameter types from the tool schema. Pass numbers as numbers (`limit: 10`), not strings (`limit: "10"`). Do not omit or re-type parameters.
+
 ## Guidelines
 
 - Always read before writing — check existing comments with `find-comments` before adding your own to avoid duplicating information.
